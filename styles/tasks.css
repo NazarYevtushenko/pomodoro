@@ -1,0 +1,329 @@
+/* ========================= Task list ========================= */
+
+.list-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+.view-title {
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px 0;
+  margin-bottom: 16px;
+}
+.metric {
+  text-align: center;
+  border-right: 1px solid var(--border);
+}
+.metric:last-child {
+  border-right: none;
+}
+.metric-value {
+  font-size: 28px;
+  font-weight: 700;
+}
+.metric-unit {
+  font-size: 14px;
+  margin-left: 2px;
+}
+.metric-label {
+  margin-top: 4px;
+  font-size: 12px;
+  color: var(--text-dim);
+}
+
+.add-task {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px 16px;
+  margin-bottom: 22px;
+}
+.add-plus {
+  color: var(--accent);
+  font-size: 18px;
+}
+.add-input {
+  flex: 1;
+  color: var(--text);
+}
+.add-input::placeholder {
+  color: var(--text-faint);
+}
+.pomo-picker {
+  display: flex;
+  gap: 2px;
+}
+.pomo-pick {
+  opacity: 0.35;
+  filter: grayscale(1);
+  font-size: 15px;
+  transition: opacity var(--transition), filter var(--transition);
+}
+.pomo-pick:hover,
+.pomo-pick.on {
+  opacity: 1;
+  filter: none;
+}
+
+.section-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-dim);
+  margin-bottom: 8px;
+}
+
+.task-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.task-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  cursor: pointer;
+  transition: background var(--transition), border-color var(--transition);
+}
+.task-row:hover {
+  background: var(--surface-hover);
+}
+.task-row.selected {
+  border-color: var(--accent);
+}
+.task-check {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid var(--text-faint);
+  flex: none;
+  transition: all var(--transition);
+}
+.task-check:hover {
+  border-color: var(--accent);
+}
+.task-check.checked {
+  background: var(--accent);
+  border-color: var(--accent);
+  position: relative;
+}
+.task-check.checked::after {
+  content: "✓";
+  color: #fff;
+  font-size: 11px;
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.task-play {
+  color: var(--accent);
+  font-size: 12px;
+  flex: none;
+}
+.task-title {
+  flex: 1;
+}
+.task-row.done .task-title {
+  text-decoration: line-through;
+  color: var(--text-faint);
+}
+.row-pomo {
+  font-size: 12px;
+  color: var(--text-dim);
+}
+.task-date {
+  font-size: 12px;
+  color: var(--text-dim);
+}
+.empty-hint {
+  color: var(--text-faint);
+  padding: 20px 4px;
+  font-size: 13px;
+}
+
+.completed-toggle {
+  display: flex;
+  justify-content: center;
+  margin: 18px 0;
+}
+.completed-list {
+  margin-top: 4px;
+}
+
+.mini-timer {
+  position: fixed;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 8px 10px 8px 20px;
+  box-shadow: var(--shadow);
+  cursor: pointer;
+}
+.mini-time {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.mini-play {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+}
+
+/* ========================= Detail panel ========================= */
+
+.detail-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.detail-title {
+  flex: 1;
+  font-size: 17px;
+  font-weight: 600;
+  background: transparent;
+  resize: none;
+  border: none;
+  line-height: 1.4;
+}
+.detail-flag {
+  color: var(--text-faint);
+}
+
+.detail-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border);
+}
+.detail-row .dr-icon {
+  width: 20px;
+  color: var(--text-dim);
+}
+.detail-row .dr-label {
+  flex: 1;
+  color: var(--text);
+}
+.detail-row .dr-value {
+  color: var(--text-dim);
+  font-size: 13px;
+}
+.detail-row .dr-value.accent {
+  color: var(--accent);
+}
+.detail-row input,
+.detail-row select {
+  color: var(--text);
+  text-align: right;
+}
+.detail-row input[type="date"] {
+  color-scheme: dark;
+}
+
+.subtasks {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+}
+.subtask {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 0;
+}
+.subtask .task-check {
+  width: 15px;
+  height: 15px;
+}
+.subtask.done span {
+  text-decoration: line-through;
+  color: var(--text-faint);
+}
+.subtask-del {
+  margin-left: auto;
+  color: var(--text-faint);
+}
+.add-sub {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 0;
+  color: var(--text-dim);
+}
+.add-sub input {
+  flex: 1;
+  color: var(--text);
+}
+
+.detail-note {
+  width: 100%;
+  min-height: 90px;
+  margin-top: 14px;
+  background: transparent;
+  color: var(--text);
+  resize: vertical;
+}
+.detail-note::placeholder {
+  color: var(--text-faint);
+}
+
+.detail-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+  color: var(--text-faint);
+  font-size: 12px;
+}
+.detail-footer .footer-actions {
+  display: flex;
+  gap: 4px;
+}
+
+.detail-row .step {
+  width: 20px;
+  height: 20px;
+  border-radius: 4px;
+  background: var(--surface-2);
+  color: var(--text-dim);
+  margin: 0 2px;
+}
+.detail-row .step:hover {
+  background: var(--surface-hover);
+  color: var(--text);
+}
+.detail-row .dim {
+  color: var(--text-faint);
+}

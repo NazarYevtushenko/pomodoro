@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Focus Pomodoro</title>
+  <link rel="stylesheet" href="styles/themes.css" />
+  <link rel="stylesheet" href="styles/base.css" />
+  <link rel="stylesheet" href="styles/sidebar.css" />
+  <link rel="stylesheet" href="styles/tasks.css" />
+  <link rel="stylesheet" href="styles/timer.css" />
+  <link rel="stylesheet" href="styles/stats.css" />
+  <link rel="stylesheet" href="styles/settings.css" />
+</head>
+<body>
+  <div id="app" class="app">
+    <!-- Sidebar -->
+    <aside id="sidebar" class="sidebar"></aside>
+
+    <!-- Main content area (task list / stats) -->
+    <main id="main" class="main"></main>
+
+    <!-- Right detail panel (task details) -->
+    <aside id="detail" class="detail hidden"></aside>
+  </div>
+
+  <!-- Fullscreen focus / timer overlay -->
+  <div id="focus-overlay" class="focus-overlay hidden"></div>
+
+  <!-- Settings modal -->
+  <div id="settings-modal" class="modal-backdrop hidden"></div>
+
+  <!-- Hidden audio elements for alarm + white noise -->
+  <audio id="alarm-audio" preload="auto"></audio>
+  <audio id="noise-audio" loop preload="auto"></audio>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
